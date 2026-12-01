@@ -1,0 +1,86 @@
+---
+title: "12/01 2026"
+output:
+  workflowr::wflow_html:
+    code_folding: hide
+    toc: true
+date: "2026-12-01"
+---
+
+
+
+```{r, echo=F, message=F, warning=F, results=F}
+library(rprojroot)
+root <- rprojroot::find_rstudio_root_file()
+source(file.path(root, "analysis/Rfunctions.R"))
+root <- rprojroot::find_rstudio_root_file()
+
+library(irr)
+library(dplyr)
+library(purrr)
+library(tidyr)
+
+```
+
+
+
+
+```{r, message=F, warning=F, eval=F}
+library(haven)
+library(purrr)
+##################### DO NOT RUN #############################
+
+years <- 2016:2024
+zip_files <- file.path(root,"..\\2026\\202612\\Rajesh\\", paste0("LLCP", years, "XPT.zip"))
+
+read_xpt_from_zip <- function(zip_path) {
+  if (!file.exists(zip_path)) {
+    warning("Zip file not found: ", zip_path)
+    return(NULL)
+  }
+
+  ex_dir <- tempfile("llcp_extract_")
+  dir.create(ex_dir)
+  on.exit(unlink(ex_dir, recursive = TRUE, force = TRUE), add = TRUE)
+
+  unzip(zip_path, exdir = ex_dir)
+
+  xpt_files <- list.files(
+    ex_dir,
+    pattern = "\\.xpt\\s*$",
+    full.names = TRUE,
+    recursive = TRUE,
+    ignore.case = TRUE
+  )
+
+  # If a file was extracted with a trailing space, rename it cleanly before reading
+  if (length(xpt_files) > 0) {
+    clean_paths <- file.path(dirname(xpt_files), trimws(basename(xpt_files)))
+    needs_rename <- xpt_files != clean_paths
+    if (any(needs_rename)) {
+      file.rename(xpt_files[needs_rename], clean_paths[needs_rename])
+      xpt_files <- clean_paths
+    }
+  }
+
+  if (length(xpt_files) == 0) {
+    all_files <- list.files(ex_dir, recursive = TRUE)
+    warning(
+      "No .xpt file found inside: ", zip_path,
+      " | Extracted: ", paste(all_files, collapse = ", ")
+    )
+    return(NULL)
+  }
+
+  read_xpt(xpt_files[1])
+}
+
+llcp_list <- set_names(map(zip_files, read_xpt_from_zip), paste0("LLCP", years))
+
+#saveRDS(llcp_list, file = file.path(root, "..\\2026\\202612\\Rajesh\\llcp_list.rds"), compress = FALSE)
+```
+
+
+```{r, message=F, warning=F}
+llcp_list <- readRDS(file.path(root, "..\\2026\\202612\\Rajesh\\llcp_list.rds"))
+```
