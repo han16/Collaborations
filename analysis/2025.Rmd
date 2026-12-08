@@ -8,6 +8,17 @@ date: "2025-01-07"
 ---
 
 
+
+```{r, echo=FALSE, results='asis'}
+#source("../code/nav_helpers.R")
+
+library(rprojroot)
+root <- rprojroot::find_rstudio_root_file()
+source(file.path(root, "analysis/nav_helpers.R"))
+year_nav(2025)
+```
+
+
 1. [Jan-Ardita](2025_0101_Ardita.html)
 
 2. [Jan-Shah](2025_0102_Shah.html)

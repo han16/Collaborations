@@ -1,14 +1,14 @@
 name: all projects
 output_dir: ../docs
 navbar:
-  title: all projects
+  title: 
   left:
-  - text: Home
-    href: index.html
-  - text: About
-    href: about.html
-  - text: License
-    href: license.html
+  - text:
+    href:
+  - text: 
+    href: 
+  - text: 
+    href:
   right:
   - icon: fa-github
     text: Source code

@@ -10,6 +10,20 @@ knitr::opts_chunk$set(echo = TRUE)
 library(tidyverse)
 ```
 
+
+
+
+```{r, echo=FALSE, results='asis'}
+#source("../code/nav_helpers.R")
+
+library(rprojroot)
+root <- rprojroot::find_rstudio_root_file()
+source(file.path(root, "analysis/nav_helpers.R"))
+year_nav(2023)
+```
+
+
+
 ## projects
 
 1. [Jan-Steven](2023_Jan1_Steven.html)

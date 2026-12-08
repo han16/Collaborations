@@ -7,6 +7,16 @@ output:
 date: "2026-01-23"
 ---
 
+```{r, echo=FALSE, results='asis'}
+#source("../code/nav_helpers.R")
+
+library(rprojroot)
+root <- rprojroot::find_rstudio_root_file()
+source(file.path(root, "analysis/nav_helpers.R"))
+year_nav(2026)
+```
+
+
 
 1. [Jan-Shikha](2026_0101_Shikha.html)
 
@@ -47,6 +57,8 @@ date: "2026-01-23"
 19. [Nov-Suanet](2026_1101_Suanet.html)
 
 20. [Dec-Rajesh](2026_1201_Rajesh.html)
+
+21. [Dec-Kate](2026_1202_Kate.html)
 
 
 

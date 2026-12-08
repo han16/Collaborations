@@ -83,4 +83,5 @@ llcp_list <- set_names(map(zip_files, read_xpt_from_zip), paste0("LLCP", years))
 
 ```{r, message=F, warning=F}
 llcp_list <- readRDS(file.path(root, "..\\2026\\202612\\Rajesh\\llcp_list.rds"))
+names(llcp_list)
 ```
