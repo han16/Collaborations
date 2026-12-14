@@ -31,6 +31,8 @@ ph_data=read.csv(file.path(root,"..\\2026\\202611\\Suanet\\pH data.csv"))
 
 
 viability=read.csv(file.path(root,"..\\2026\\202611\\Suanet\\viability_updated.csv"))
+
+
 ```
 
 
@@ -86,6 +88,54 @@ pairwise_indep
 * observations marked with * are removed. 
 
 * one way anova and two sample independent test was used 
+
+
+
+
+### Antimicrobial activity: treatment vs first group
+
+```{r, message=F, warning=F}
+
+library(dplyr)
+library(purrr)
+library(broom)
+
+# Reference vector: 12 elements all equal to 100
+bhi_ref <- rep(100, 12)
+
+# Run independent two-sample t-test for each Group vs. bhi_ref
+t_results <- df_long %>%
+  group_by(Group) %>%
+  summarise(
+    n_group   = sum(!is.na(Score)),
+    mean_grp  = round(mean(Score, na.rm = TRUE),4), 
+    sd_grp    = round(sd(Score, na.rm = TRUE),4), 
+    n_ref     = length(bhi_ref),
+    mean_ref  = mean(bhi_ref),
+    test_obj  = list(t.test(Score[!is.na(Score)], bhi_ref, var.equal = FALSE)),
+    .groups   = "drop"
+  ) %>%
+  mutate(
+    tidy = map(test_obj, broom::tidy)
+  ) %>%
+  tidyr::unnest(tidy) %>%
+  select(
+    Group, n_group, mean_grp, sd_grp, mean_ref,
+    estimate1, estimate2, p.value, conf.low, conf.high
+  ) %>%
+  mutate(
+    p_adj_holm = round(p.adjust(p.value, method = "holm"),4)
+  )
+
+t_results%>%
+datatable(extensions = 'Buttons',
+          caption = "", 
+            options = list(dom = 'Blfrtip',
+                           buttons = c('copy', 'csv', 'excel', 'pdf', 'print'),
+                           lengthMenu = list(c(10,25,50,-1),
+                                             c(10,25,50,"All"))))
+
+```
 
 
 
@@ -243,6 +293,57 @@ for (tp in time_points) {
 ```
 
 * one way anova test and two sample independent t test was used
+
+
+### Cell viability: each group vs control 
+
+
+```{r, message=F, warning=F}
+
+library(dplyr)
+library(purrr)
+library(broom)
+
+# Control reference vector: 15 elements all equal to 100
+ctrl_ref <- rep(100, 15)
+
+t_results <- viability_data %>%
+  group_by(time, group) %>%
+  summarise(
+    n_group   = sum(!is.na(viability)),
+    mean_grp  = round(mean(viability, na.rm = TRUE), 4),
+    sd_grp    = round(sd(viability, na.rm = TRUE), 4),
+    n_ctrl    = length(ctrl_ref),
+    mean_ctrl = round(mean(ctrl_ref), 4),
+    test_obj  = list(t.test(viability[!is.na(viability)], ctrl_ref, var.equal = FALSE)),
+    .groups   = "drop"
+  ) %>%
+  mutate(tidy = map(test_obj, broom::tidy)) %>%
+  tidyr::unnest(tidy) %>%
+  mutate(
+    across(
+      c(estimate1, estimate2, statistic, p.value, conf.low, conf.high, parameter),
+      ~ round(.x, 4)
+    )
+  ) %>%
+  select(
+    time, group, n_group, mean_grp, sd_grp, n_ctrl, mean_ctrl,
+    estimate1, estimate2,  p.value, conf.low, conf.high
+  ) %>%
+  group_by(time) %>%
+  mutate(p_adj_holm = round(p.adjust(p.value, method = "holm"), 4)) %>%
+  ungroup()
+
+t_results %>%
+datatable(extensions = 'Buttons',
+          caption = "", 
+            options = list(dom = 'Blfrtip',
+                           buttons = c('copy', 'csv', 'excel', 'pdf', 'print'),
+                           lengthMenu = list(c(10,25,50,-1),
+                                             c(10,25,50,"All"))))
+
+```
+
 
 
 ### within group across different time points 
