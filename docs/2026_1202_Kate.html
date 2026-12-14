@@ -455,10 +455,10 @@ changes </a>
 <div id="strongRMarkdownfilestronguncommittedchanges"
 class="panel-collapse collapse">
 <div class="panel-body">
-<p>The R Markdown is untracked by Git. To know which version of the R
-Markdown file created these results, you’ll want to first commit it to
-the Git repo. If you’re still working on the analysis, you can ignore
-this warning. When you’re finished, you can run
+<p>The R Markdown file has unstaged changes. To know which version of
+the R Markdown file created these results, you’ll want to first commit
+it to the Git repo. If you’re still working on the analysis, you can
+ignore this warning. When you’re finished, you can run
 <code>wflow_publish</code> to commit the R Markdown file and build the
 HTML.</p>
 </div>
@@ -551,15 +551,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstree5e448fcc00c6821a4d2569bb01fc07dc02b8befftargetblank5e448fca">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstreea0461433ebfab691198a7f88f5639030452b0786targetblanka046143a">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/han16/Collaborations/tree/5e448fcc00c6821a4d2569bb01fc07dc02b8beff" target="_blank">5e448fc</a>
+<a href="https://github.com/han16/Collaborations/tree/a0461433ebfab691198a7f88f5639030452b0786" target="_blank">a046143</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstree5e448fcc00c6821a4d2569bb01fc07dc02b8befftargetblank5e448fca"
+id="strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstreea0461433ebfab691198a7f88f5639030452b0786targetblanka046143a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -569,7 +569,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/han16/Collaborations/tree/5e448fcc00c6821a4d2569bb01fc07dc02b8beff" target="_blank">5e448fc</a>.
+<a href="https://github.com/han16/Collaborations/tree/a0461433ebfab691198a7f88f5639030452b0786" target="_blank">a046143</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -586,12 +586,8 @@ were generated:
 Ignored files:
     Ignored:    analysis/.Rhistory
 
-Untracked files:
-    Untracked:  analysis/2026_1202_Kate.Rmd
-
 Unstaged changes:
-    Modified:   analysis/2026.Rmd
-    Modified:   analysis/2026_1001_Voss.Rmd
+    Modified:   analysis/2026_1202_Kate.Rmd
 
 </code></pre>
 <p>
@@ -607,15 +603,78 @@ have uncommitted changes.
 </div>
 <div id="versions" class="tab-pane fade">
 <p>
-There are no past versions. Publish this analysis with
-<code>wflow_publish()</code> to start tracking its development.
+These are the previous versions of the repository in which changes were
+made to the R Markdown (<code>analysis/2026_1202_Kate.Rmd</code>) and
+HTML (<code>docs/2026_1202_Kate.html</code>) files. If you’ve configured
+a remote Git repository (see <code>?wflow_git_remote</code>), click on
+the hyperlinks in the table below to view the files as they were in that
+past version.
 </p>
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+File
+</th>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+<th>
+Message
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/han16/Collaborations/blob/a0461433ebfab691198a7f88f5639030452b0786/analysis/2026_1202_Kate.Rmd" target="_blank">a046143</a>
+</td>
+<td>
+han16
+</td>
+<td>
+2026-12-14
+</td>
+<td>
+12/14/2026
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/han16/Collaborations/a0461433ebfab691198a7f88f5639030452b0786/docs/2026_1202_Kate.html" target="_blank">a046143</a>
+</td>
+<td>
+han16
+</td>
+<td>
+2026-12-14
+</td>
+<td>
+12/14/2026
+</td>
+</tr>
+</tbody>
+</table>
+</div>
 <hr>
 </div>
 </div>
 </div>
-<div id="ahi" class="section level2">
-<h2>AHI</h2>
+<div id="primary-outcome-variable-ahi" class="section level2">
+<h2>Primary Outcome Variable: AHI</h2>
 <pre class="r"><code>ahi=ortho_study$Data$`AHI 3%`
 
 ahi &lt;- ortho_study$Data$`AHI 3%`
@@ -678,6 +737,14 @@ datatable(extensions = &#39;Buttons&#39;,
                                              c(10,25,50,&quot;All&quot;))))</code></pre>
 <div class="datatables html-widget html-fill-item" id="htmlwidget-9eceb20dc2a931752ae4" style="width:100%;height:auto;"></div>
 <script type="application/json" data-for="htmlwidget-9eceb20dc2a931752ae4">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"caption":"<caption><\/caption>","data":[["1","2","3","4","5"],["Normal (&lt;1)","Mild (1 to &lt;5)","Moderate (5 to &lt;10)","Severe (10+)","Missing (NA)"],[2,13,12,8,2],["5.7%","37.1%","34.3%","22.9%","—"],["5.4%","35.1%","32.4%","21.6%","5.4%"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>Severity<\/th>\n      <th>N<\/th>\n      <th>Pct_Valid<\/th>\n      <th>Pct_Total<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"Blfrtip","buttons":["copy","csv","excel","pdf","print"],"lengthMenu":[[10,25,50,-1],["10","25","50","All"]],"columnDefs":[{"className":"dt-right","targets":2},{"orderable":false,"targets":0},{"name":" ","targets":0},{"name":"Severity","targets":1},{"name":"N","targets":2},{"name":"Pct_Valid","targets":3},{"name":"Pct_Total","targets":4}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+</div>
+<div id="primary-predictor-variable" class="section level2">
+<h2>Primary Predictor Variable</h2>
+<pre class="r"><code>wear_canine=ortho_study$Data$Wear
+table(wear_canine)</code></pre>
+<pre><code>wear_canine
+ No Yes 
+  2  35 </code></pre>
 <br>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
@@ -744,7 +811,8 @@ loaded via a namespace (and not attached):
 [61] lattice_0.22-9       futile.options_1.0.1 backports_1.5.1     
 [64] memoise_2.0.1        broom_1.0.13         httpuv_1.6.17       
 [67] bslib_0.12.0         Rcpp_1.1.2           svglite_2.2.2       
-[70] xfun_0.61            fs_2.1.0             pkgconfig_2.0.3     </code></pre>
+[70] whisker_0.4.1        xfun_0.61            fs_2.1.0            
+[73] pkgconfig_2.0.3     </code></pre>
 </div>
 </div>
 </div>

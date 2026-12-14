@@ -29,7 +29,7 @@ ortho_study=multiplesheets(file.path(root,"..\\2026\\202612\\Kate\\Ortho Study.x
 ```
 
 
-## AHI 
+## Primary Outcome Variable: AHI 
 
 
 ```{r, message=F, warning=F}
@@ -92,4 +92,15 @@ datatable(extensions = 'Buttons',
                            buttons = c('copy', 'csv', 'excel', 'pdf', 'print'),
                            lengthMenu = list(c(10,25,50,-1),
                                              c(10,25,50,"All"))))
+```
+
+
+
+
+## Primary Predictor Variable
+
+
+```{r, message=F, warning=F}
+wear_canine=ortho_study$Data$Wear
+table(wear_canine)
 ```
