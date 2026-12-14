@@ -18,6 +18,48 @@ year_nav(2026)
 
 
 
+
+
+
+```{r, message=F, warning=F, eval=F}
+
+tick  <- '<span style="color: green; font-weight: bold;">&#10004;</span>'
+cross <- '<span style="color: red; font-weight: bold;">&#10008;</span>'
+
+projects <- data.frame(
+  name     = c("Jun-Cesar", "Jul-Tulsi", "Aug-LeeZa"),
+  file     = c("2026/Jun-Cesar.html", "2026/Jul-Tulsi.html", "2026/Aug-LeeZa.html"),
+  abstract = c(TRUE, TRUE, FALSE),
+  conf_pap = c(TRUE, FALSE, FALSE),
+  thesis   = c(FALSE, TRUE, FALSE),
+  pub_url  = c("[https://doi.org/10.1000/xyz123](https://doi.org/10.1000/xyz123)", NA, NA),
+  stringsAsFactors = FALSE
+)
+
+has_pub <- !is.na(projects$pub_url) & nzchar(projects$pub_url)
+
+df <- data.frame(
+  `Project`             = sprintf("[%s](%s)", projects$name, projects$file),
+  `Conference Abstract` = ifelse(projects$abstract, tick, cross),
+  `Conference Paper`    = ifelse(projects$conf_pap, tick, cross),
+  `Resident Thesis`     = ifelse(projects$thesis, tick, cross),
+  `Paper Publication`   = ifelse(
+    has_pub,
+    sprintf('<a href="%s" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">%s</a>', projects$pub_url, tick),
+    cross
+  ),
+  check.names = FALSE
+)
+
+knitr::kable(
+  df,
+  align = c("l", "c", "c", "c", "c"),
+  escape = FALSE
+)
+```
+
+
+
 1. [Jan-Shikha](2026_0101_Shikha.html)
 
 2. [Jan-Arndt](2026_0102_Arndt.html)
@@ -58,7 +100,7 @@ year_nav(2026)
 
 20. [Dec-Rajesh](2026_1201_Rajesh.html)
 
-21. [Dec-Kate](2026_1202_Kate.html)
+21. [Dec-Kate](2026_1202_Kate.html) 
 
 
 

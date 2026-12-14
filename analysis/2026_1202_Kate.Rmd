@@ -1,0 +1,95 @@
+---
+title: "12/14 2026"
+output:
+  workflowr::wflow_html:
+    code_folding: hide
+    toc: true
+date: "2026-12-14"
+---
+
+```{r, echo=F, message=F, warning=F, results=F}
+library(rprojroot)
+root <- rprojroot::find_rstudio_root_file()
+source(file.path(root, "analysis/Rfunctions.R"))
+root <- rprojroot::find_rstudio_root_file()
+
+library(irr)
+library(dplyr)
+library(purrr)
+library(tidyr)
+
+```
+
+
+
+```{r, echo=F, message=F, warning=F, results=F}
+ortho_study=multiplesheets(file.path(root,"..\\2026\\202612\\Kate\\Ortho Study.xlsx"))
+
+
+```
+
+
+## AHI 
+
+
+```{r, message=F, warning=F}
+ahi=ortho_study$Data$`AHI 3%`
+
+ahi <- ortho_study$Data$`AHI 3%`
+
+# 1. Continuous summary statistics (excluding NA)
+n_total   <- length(ahi)
+n_missing <- sum(is.na(ahi))
+valid_ahi <- ahi[!is.na(ahi)]
+n_valid   <- length(valid_ahi)
+
+summary_stats <- data.frame(
+  N_Total   = n_total,
+  N_Valid   = n_valid,
+  N_Missing = n_missing,
+  Mean      = round(mean(valid_ahi), 2),
+  SD        = round(sd(valid_ahi), 2),
+  Median    = round(median(valid_ahi), 2),
+  Q25       = round(unname(quantile(valid_ahi, 0.25)), 2),
+  Q75       = round(unname(quantile(valid_ahi, 0.75)), 2),
+  IQR       = round(IQR(valid_ahi), 2),
+  Min       = min(valid_ahi),
+  Max       = max(valid_ahi)
+)
+
+print(summary_stats)
+
+# 2. Severity categorization (Normal <1, Mild 1 to <5, Moderate 5 to <10, Severe 10+)
+ahi_cat <- cut(
+  ahi,
+  breaks = c(-Inf, 1, 5, 10, Inf),
+  labels = c("Normal (<1)", "Mild (1 to <5)", "Moderate (5 to <10)", "Severe (10+)"),
+  right  = FALSE
+)
+ahi_cat <- addNA(ahi_cat)
+levels(ahi_cat)[is.na(levels(ahi_cat))] <- "Missing (NA)"
+
+counts    <- as.numeric(table(ahi_cat))
+pct_valid <- ifelse(
+  levels(ahi_cat) == "Missing (NA)",
+  NA_real_,
+  round(counts / n_valid * 100, 1)
+)
+pct_total <- round(counts / n_total * 100, 1)
+
+cat_table <- data.frame(
+  Severity           = levels(ahi_cat),
+  N                  = counts,
+  `Pct_Valid`        = ifelse(is.na(pct_valid), "—", sprintf("%.1f%%", pct_valid)),
+  `Pct_Total`        = sprintf("%.1f%%", pct_total),
+  check.names        = FALSE
+)
+
+cat_table%>%
+datatable(extensions = 'Buttons',
+          caption = "", 
+            options = list(dom = 'Blfrtip',
+                           buttons = c('copy', 'csv', 'excel', 'pdf', 'print'),
+                           lengthMenu = list(c(10,25,50,-1),
+                                             c(10,25,50,"All"))))
+```
