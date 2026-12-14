@@ -102,6 +102,8 @@ knitr::kable(
 
 21. [Dec-Kate](2026_1202_Kate.html) 
 
+22. [Dec-Vrisiis](https://han16.github.io/research_project/2026_12_sample_size.html)
+
 
 
 
