@@ -96,15 +96,18 @@ knitr::kable(
 
 18. [Oct-Voss](2026_1001_Voss.html)
 
-19. [Nov-Suanet](2026_1101_Suanet.html)
+19. [Nov-Suanet](2026_1101_Suanet.html); resident thesis 
 
-20. [Dec-Rajesh](2026_1201_Rajesh.html)
+20. [Dec-Rajesh](2026_1201_Rajesh.html); faculty research project 
 
-21. [Dec-Kate](2026_1202_Kate.html) 
+21. [Dec-Kate](2026_1202_Kate.html); faculty research project 
 
-22. [Dec-Vrisiis](https://han16.github.io/research_project/2026_12_sample_size.html)
+22. [Dec-Vrisiis](https://han16.github.io/research_project/2026_12_sample_size.html): faculty research project;  
 
 23. [Dec-Reilly](2026_1203_Reilly.html); resident thesis 
+
+
+This text is <span style="color: #2e7d32; font-weight: bold;">green and bold</span>, and this is <span style="color: crimson;">crimson</span>.
 
 
 
