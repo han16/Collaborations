@@ -104,6 +104,8 @@ knitr::kable(
 
 22. [Dec-Vrisiis](https://han16.github.io/research_project/2026_12_sample_size.html)
 
+23. [Dec-Reilly](2026_1203_Reilly.html); resident thesis 
+
 
 
 

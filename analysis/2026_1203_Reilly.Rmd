@@ -1,0 +1,193 @@
+---
+title: "12/15 2026"
+output:
+  workflowr::wflow_html:
+    code_folding: hide
+    toc: true
+date: "2026-12-15"
+---
+
+
+
+```{r, echo=F, message=F, warning=F, results=F}
+library(rprojroot)
+root <- rprojroot::find_rstudio_root_file()
+source(file.path(root, "analysis/Rfunctions.R"))
+root <- rprojroot::find_rstudio_root_file()
+
+library(irr)
+library(dplyr)
+library(purrr)
+library(tidyr)
+
+```
+
+
+```{r, echo=F, message=F, warning=F}
+viability_data=read.csv(file.path(root,"..\\2026\\202611\\Reilly\\RK_MTT RESULTS_T1-T2-T3 Revised and Combined_111726_cleaned.csv"))
+
+```
+
+
+## group vs control 
+
+
+```{r, message=F, warning=F}
+library(dplyr)
+library(purrr)
+library(broom)
+
+ctrl <- rep(100, 15)
+
+t_comp <- viability_data %>%
+  group_by(time, group) %>%
+  summarise(
+    n_group   = sum(!is.na(viability)),
+    mean_grp  = mean(viability, na.rm = TRUE),
+    sd_grp    = sd(viability, na.rm = TRUE),
+    n_ctrl    = length(ctrl),
+    mean_ctrl = mean(ctrl),
+    sd_ctrl   = sd(ctrl),
+    test_obj  = list(t.test(viability[!is.na(viability)], ctrl, var.equal = FALSE)),
+    .groups   = "drop"
+  ) %>%
+  mutate(tidy = map(test_obj, broom::tidy)) %>%
+  tidyr::unnest(tidy) %>%
+  select(
+    time, group, n_group, mean_grp, sd_grp,
+    n_ctrl, mean_ctrl, sd_ctrl,
+    estimate1, estimate2, p.value, conf.low, conf.high
+  ) %>%
+  group_by(time) %>%
+  mutate(p_adj_holm = p.adjust(p.value, method = "holm")) %>%
+  ungroup() %>%
+  mutate(across(where(is.numeric) & !any_of(c("n_group", "n_ctrl")), ~ round(.x, 4)))
+
+t_comp%>%
+datatable(extensions = 'Buttons',
+          caption = "", 
+            options = list(dom = 'Blfrtip',
+                           buttons = c('copy', 'csv', 'excel', 'pdf', 'print'),
+                           lengthMenu = list(c(10,25,50,-1),
+                                             c(10,25,50,"All"))))
+
+```
+
+
+* two sample independent test was used. 
+
+
+##  within group comparisons 
+
+
+```{r, message=F, warning=F}
+library(dplyr)
+library(tidyr)
+library(purrr)
+library(broom)
+
+# Add a replicate/subject ID within each (group, time) if not already present
+viability_paired <- viability_data %>%
+  group_by(group, time) %>%
+  mutate(rep_id = row_number()) %>%
+  ungroup()
+
+# Generate all pairwise time combinations within each group
+paired_t <- viability_paired %>%
+  group_by(group) %>%
+  group_modify(~ {
+    times <- unique(.x$time)
+    pairs <- combn(times, 2, simplify = FALSE)
+
+    map_dfr(pairs, function(tp) {
+      wide_pair <- .x %>%
+        filter(time %in% tp) %>%
+        select(rep_id, time, viability) %>%
+        pivot_wider(names_from = time, values_from = viability) %>%
+        drop_na()
+
+      x1 <- wide_pair[[tp[1]]]
+      x2 <- wide_pair[[tp[2]]]
+      res <- broom::tidy(t.test(x1, x2, paired = TRUE))
+
+      tibble(
+        time_1    = tp[1],
+        time_2    = tp[2],
+        n_pairs   = length(x1),
+        mean_1    = mean(x1),
+        sd_1      = sd(x1),
+        mean_2    = mean(x2),
+        sd_2      = sd(x2),
+        mean_diff = res$estimate,
+        p_value   = res$p.value,
+        conf_low  = res$conf.low,
+        conf_high = res$conf.high
+      )
+    })
+  }) %>%
+  mutate(p_adj_holm = p.adjust(p_value, method = "holm")) %>%
+  ungroup() %>%
+  mutate(across(where(is.numeric) & !any_of(c("group", "n_pairs", "df")), ~ round(.x, 4)))
+
+paired_t%>%
+datatable(extensions = 'Buttons',
+          caption = "", 
+            options = list(dom = 'Blfrtip',
+                           buttons = c('copy', 'csv', 'excel', 'pdf', 'print'),
+                           lengthMenu = list(c(10,25,50,-1),
+                                             c(10,25,50,"All"))))
+```
+* two sample paired t test was used 
+
+
+## between group comparisons 
+
+
+```{r, message=F, warning=F}
+library(dplyr)
+library(purrr)
+library(broom)
+
+between_t <- viability_data %>%
+  filter(!is.na(viability)) %>%
+  group_by(time) %>%
+  group_modify(~ {
+    groups <- sort(unique(.x$group))
+    pairs  <- combn(groups, 2, simplify = FALSE)
+
+    map_dfr(pairs, function(gp) {
+      x1 <- .x$viability[.x$group == gp[1]]
+      x2 <- .x$viability[.x$group == gp[2]]
+      tt <- t.test(x1, x2, var.equal = FALSE)
+      td <- broom::tidy(tt)
+
+      tibble(
+        group_1   = as.character(gp[1]),
+        group_2   = as.character(gp[2]),
+        n_1       = length(x1),
+        mean_1    = mean(x1),
+        sd_1      = sd(x1),
+        n_2       = length(x2),
+        mean_2    = mean(x2),
+        sd_2      = sd(x2),
+        mean_diff = td$estimate1 - td$estimate2,
+        p_value   = td$p.value,
+        conf_low  = td$conf.low,
+        conf_high = td$conf.high
+      )
+    }) %>%
+      mutate(p_adj_holm = p.adjust(p_value, method = "holm"))
+  }) %>%
+  ungroup() %>%
+  mutate(across(where(is.numeric) & !any_of(c("n_1", "n_2", "df")), ~ round(.x, 4)))
+
+between_t%>%
+datatable(extensions = 'Buttons',
+          caption = "", 
+            options = list(dom = 'Blfrtip',
+                           buttons = c('copy', 'csv', 'excel', 'pdf', 'print'),
+                           lengthMenu = list(c(10,25,50,-1),
+                                             c(10,25,50,"All"))))
+```
+
+* two sample independent test was used 
