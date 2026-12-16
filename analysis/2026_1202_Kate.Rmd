@@ -95,6 +95,101 @@ datatable(extensions = 'Buttons',
 ```
 
 
+##  intermolar width 
+
+```{r, message=F, warning=F}
+intermolar_width=ortho_study$Data$`Width (mm)`
+
+ahi_intermolar=data.frame(ahi, intermolar_width)
+
+ahi_intermolar%>%
+datatable(extensions = 'Buttons',
+          caption = "", 
+            options = list(dom = 'Blfrtip',
+                           buttons = c('copy', 'csv', 'excel', 'pdf', 'print'),
+                           lengthMenu = list(c(10,25,50,-1),
+                                             c(10,25,50,"All"))))
+
+
+
+library(dplyr)
+
+ahi_ct_df <- ahi_intermolar %>%
+  mutate(
+    ahi_cat = factor(
+      cut(
+        ahi,
+        breaks = c(-Inf, 1, 5, 10, Inf),
+        labels = c("Normal (<1)", "Mild (1 to <5)", "Moderate (5 to <10)", "Severe (10+)"),
+        right  = FALSE
+      ),
+      levels = c("Normal (<1)", "Mild (1 to <5)", "Moderate (5 to <10)", "Severe (10+)")
+    ),
+    intermolar_cat = factor(
+      ifelse(
+        is.na(intermolar_width),
+        NA_character_,
+        ifelse(intermolar_width >= 29, "Normal (>=29 mm)", "Narrow (<29 mm)")
+      ),
+      levels = c("Normal (>=29 mm)", "Narrow (<29 mm)")
+    )
+  )
+
+# Raw contingency table (AHI severity x Intermolar width status)
+ct <- table(
+  AHI_Severity = ahi_ct_df$ahi_cat,
+  Intermolar_Width = ahi_ct_df$intermolar_cat,
+  useNA = "ifany"
+)
+
+ct
+```
+
+
+
+### intermolar width  vs ahi 
+
+```{r, message=F, warning=F}
+# Complete cases only (excluding any NA rows)
+ct_complete <- table(
+  ahi_ct_df$ahi_cat,
+  ahi_ct_df$intermolar_cat,
+  useNA = "no"
+)
+
+fisher.test(ct_complete, simulate.p.value = TRUE, B = 10000)
+```
+
+
+```{r, message=F, warning=F}
+library(dplyr)
+library(purrr)
+
+# Use existing `ct` matrix directly, removing "<NA>" row if present
+ct_mat <- ct[rownames(ct) != "<NA>" & !is.na(rownames(ct)), c("Normal (>=29 mm)", "Narrow (<29 mm)"), drop = FALSE]
+
+within_ct_res <- tibble(
+  AHI_Severity = rownames(ct_mat),
+  n_normal     = as.numeric(ct_mat[, "Normal (>=29 mm)"]),
+  n_narrow     = as.numeric(ct_mat[, "Narrow (<29 mm)"]),
+  n_total      = n_normal + n_narrow,
+  pct_narrow   = (n_narrow / n_total) * 100
+) %>%
+  mutate(
+    binom_p   = map2_dbl(n_narrow, n_total, ~ binom.test(.x, .y, p = 0.5)$p.value),
+    binom_p_holm = p.adjust(binom_p, method = "holm")
+  ) %>%
+  mutate(across(where(is.numeric) & !starts_with("n_"), ~ round(.x, 4)))
+
+within_ct_res%>%
+datatable(extensions = 'Buttons',
+          caption = "", 
+            options = list(dom = 'Blfrtip',
+                           buttons = c('copy', 'csv', 'excel', 'pdf', 'print'),
+                           lengthMenu = list(c(10,25,50,-1),
+                                             c(10,25,50,"All"))))
+```
+
 
 
 ## Primary Predictor Variable
