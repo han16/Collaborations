@@ -62,7 +62,7 @@ knitr::kable(
 
 1. [Jan-Shikha](2026_0101_Shikha.html)
 
-2. [Jan-Arndt](2026_0102_Arndt.html)
+2. [Jan-Arndt](2026_0102_Arndt.html); <span style="background-color: #2e7d32; color: white; font-weight: bold; padding: 1px 4px; border-radius: 3px;" > faculty research project </span>
 
 3. [Jan-David](2026_0103_David.html)
 
@@ -92,7 +92,7 @@ knitr::kable(
 
 16. [Jul-Tulsi](2026_0701_Tulsi.html)
 
-17. [Aug-LeeZa](2026_0801_LeeZa.html)
+17. [Aug-LeeZa](2026_0801_LeeZa.html); <span style="background-color: #2e7d32; color: white; font-weight: bold; padding: 1px 4px; border-radius: 3px;" > faculty research project </span>;   <span style="background-color: #ef6c00; color: white; font-weight: bold; padding: 1px 4px; border-radius: 3px;" > AADOCR abstract </span>
 
 18. [Oct-Voss](2026_1001_Voss.html)
 
