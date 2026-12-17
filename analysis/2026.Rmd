@@ -66,13 +66,13 @@ knitr::kable(
 
 3. [Jan-David](2026_0103_David.html) <span style="background-color: #2e7d32; color: white; font-weight: bold; padding: 1px 4px; border-radius: 3px;" > faculty research project </span>; <span style="background-color: #ffeb3b; color: white; font-weight: bold; padding: 1px 4px; border-radius: 3px;" > [paper publication](https://onlinelibrary.wiley.com/doi/10.1111/jopr.70246) </span>
 
-4. [Jan-Nava](2026_0104_Nava.html)
+4. [Jan-Nava](2026_0104_Nava.html); <span style="background-color: crimson; color: white; padding: 1px 4px; border-radius: 3px;"> resident thesis </span>
 
-5. [Feb-Rady](2026_0201_Rady.html)
+5. [Feb-Rady](2026_0201_Rady.html); <span style="background-color: crimson; color: white; padding: 1px 4px; border-radius: 3px;"> resident thesis </span>
 
 6. [Feb-Cesar](2026_0202_Cesar.html)
 
-7. [Mar-Abdulaziz](2026_0301_Abdulaziz.html)
+7. [Mar-Abdulaziz](2026_0301_Abdulaziz.html); <span style="background-color: crimson; color: white; padding: 1px 4px; border-radius: 3px;"> resident thesis </span>
 
 8. [Mar-Sanabil](2026_0302_Sanabil.html)
 
@@ -84,13 +84,13 @@ knitr::kable(
 
 12. [Jun-Ibrahim](2026_0602_Ibrahim.html)
 
-13. [Jun-Sarah](2026_0603_Sarah.html)
+13. [Jun-Sarah](2026_0603_Sarah.html); <span style="background-color: crimson; color: white; padding: 1px 4px; border-radius: 3px;"> resident thesis </span>
 
 14. [Jun-Arndt](2026_0604_Arndt.html)
 
 15. [Jun-Cesar](2026_0605_Cesar.html)
 
-16. [Jul-Tulsi](2026_0701_Tulsi.html)
+16. [Jul-Tulsi](2026_0701_Tulsi.html); <span style="background-color: crimson; color: white; padding: 1px 4px; border-radius: 3px;"> resident thesis </span>
 
 17. [Aug-LeeZa](2026_0801_LeeZa.html); <span style="background-color: #2e7d32; color: white; font-weight: bold; padding: 1px 4px; border-radius: 3px;" > faculty research project </span>;   <span style="background-color: #ef6c00; color: white; font-weight: bold; padding: 1px 4px; border-radius: 3px;" > AADOCR abstract </span>
 
