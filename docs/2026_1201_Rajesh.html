@@ -37,8 +37,6 @@
 <script src="site_libs/navigation-1.1/codefolding.js"></script>
 <link href="site_libs/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
 <script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
-<link href="site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
-<link href="site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
 
 <link rel="icon" href="https://github.com/workflowr/workflowr-assets/raw/main/img/reproducible.png">
 <!-- Add a small amount of space between sections. -->
@@ -342,16 +340,12 @@ div.tocify {
   <a></a>
 </li>
 <li>
-  <a href="license.html">License</a>
+  <a></a>
 </li>
       </ul>
       <ul class="nav navbar-nav navbar-right">
         <li>
-  <a href="https://github.com/han16/Collaborations">
-    <span class="fa fa-github"></span>
-     
-    Source code
-  </a>
+  <a></a>
 </li>
       </ul>
     </div><!--/.nav-collapse -->
@@ -400,7 +394,7 @@ aria-hidden="true"></span> </a>
 <div class="tab-content">
 <div id="summary" class="tab-pane fade in active">
 <p>
-<strong>Last updated:</strong> 2026-12-08
+<strong>Last updated:</strong> 2026-12-17
 </p>
 <p>
 <strong>Checks:</strong> <span
@@ -534,15 +528,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstree26a6361b60e8cf3733335c144a98cdf592465cfatargetblank26a6361a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstree6f88d0a33e1834d77e6c378ad3f0234348576870targetblank6f88d0aa">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/han16/Collaborations/tree/26a6361b60e8cf3733335c144a98cdf592465cfa" target="_blank">26a6361</a>
+<a href="https://github.com/han16/Collaborations/tree/6f88d0a33e1834d77e6c378ad3f0234348576870" target="_blank">6f88d0a</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstree26a6361b60e8cf3733335c144a98cdf592465cfatargetblank26a6361a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstree6f88d0a33e1834d77e6c378ad3f0234348576870targetblank6f88d0aa"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -552,7 +546,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/han16/Collaborations/tree/26a6361b60e8cf3733335c144a98cdf592465cfa" target="_blank">26a6361</a>.
+<a href="https://github.com/han16/Collaborations/tree/6f88d0a33e1834d77e6c378ad3f0234348576870" target="_blank">6f88d0a</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -570,7 +564,6 @@ Ignored files:
     Ignored:    analysis/.Rhistory
 
 Unstaged changes:
-    Modified:   analysis/2026.Rmd
     Modified:   analysis/2026_1201_Rajesh.Rmd
     Modified:   analysis/_site.yml
 
@@ -617,6 +610,40 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/han16/Collaborations/blob/5e448fcc00c6821a4d2569bb01fc07dc02b8beff/analysis/2026_1201_Rajesh.Rmd" target="_blank">5e448fc</a>
+</td>
+<td>
+han16
+</td>
+<td>
+2026-12-08
+</td>
+<td>
+12/8/2026
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/han16/Collaborations/5e448fcc00c6821a4d2569bb01fc07dc02b8beff/docs/2026_1201_Rajesh.html" target="_blank">5e448fc</a>
+</td>
+<td>
+han16
+</td>
+<td>
+2026-12-08
+</td>
+<td>
+12/8/2026
+</td>
+</tr>
 <tr>
 <td>
 Rmd
@@ -714,6 +741,373 @@ llcp_list &lt;- set_names(map(zip_files, read_xpt_from_zip), paste0(&quot;LLCP&q
 names(llcp_list)</code></pre>
 <pre><code>[1] &quot;LLCP2016&quot; &quot;LLCP2017&quot; &quot;LLCP2018&quot; &quot;LLCP2019&quot; &quot;LLCP2020&quot; &quot;LLCP2021&quot; &quot;LLCP2022&quot;
 [8] &quot;LLCP2023&quot; &quot;LLCP2024&quot;</code></pre>
+<div id="searching-the-variables-across-years" class="section level2">
+<h2>searching the variables across years</h2>
+<pre class="r"><code>library(dplyr)
+library(purrr)
+library(tidyr)
+library(tibble)
+library(knitr)
+
+target_vars &lt;- c(
+  &quot;DIABETE4&quot;, &quot;PREDIAB2&quot;, &quot;_AGE80&quot;, &quot;SEXVAR&quot;, &quot;_RACE1&quot;,
+  &quot;MARITAL&quot;, &quot;EDUCA&quot;, &quot;EMPLOY1&quot;, &quot;INCOME3&quot;, &quot;PRIMINSR&quot;,
+  &quot;_URBSTAT&quot;, &quot;_STATE&quot;, &quot;_SMOKER3&quot;, &quot;_BMI5CAT&quot;,
+  &quot;LASTDEN4&quot;, &quot;CHECKUP1&quot;, &quot;RMVTETH4&quot;
+)
+
+# Per-dataset match summary
+llcp_summary &lt;- imap_dfr(llcp_list, function(df, ds_name) {
+  present &lt;- target_vars[target_vars %in% names(df)]
+  missing &lt;- setdiff(target_vars, present)
+
+  tibble(
+    Dataset      = ds_name,
+    Matched      = length(present),
+    Total        = length(target_vars),
+    Matched_Vars = paste(present, collapse = &quot;, &quot;),
+    Missing_Vars = paste(missing, collapse = &quot;, &quot;)
+  )
+})
+
+kable(llcp_summary, align = c(&quot;l&quot;, &quot;r&quot;, &quot;r&quot;, &quot;l&quot;, &quot;l&quot;))</code></pre>
+<table>
+<colgroup>
+<col width="3%" />
+<col width="3%" />
+<col width="2%" />
+<col width="59%" />
+<col width="32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Dataset</th>
+<th align="right">Matched</th>
+<th align="right">Total</th>
+<th align="left">Matched_Vars</th>
+<th align="left">Missing_Vars</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">LLCP2016</td>
+<td align="right">8</td>
+<td align="right">17</td>
+<td align="left">_AGE80, MARITAL, EDUCA, EMPLOY1, _STATE, _SMOKER3,
+_BMI5CAT, CHECKUP1</td>
+<td align="left">DIABETE4, PREDIAB2, SEXVAR, _RACE1, INCOME3, PRIMINSR,
+_URBSTAT, LASTDEN4, RMVTETH4</td>
+</tr>
+<tr class="even">
+<td align="left">LLCP2017</td>
+<td align="right">8</td>
+<td align="right">17</td>
+<td align="left">_AGE80, MARITAL, EDUCA, EMPLOY1, _STATE, _SMOKER3,
+_BMI5CAT, CHECKUP1</td>
+<td align="left">DIABETE4, PREDIAB2, SEXVAR, _RACE1, INCOME3, PRIMINSR,
+_URBSTAT, LASTDEN4, RMVTETH4</td>
+</tr>
+<tr class="odd">
+<td align="left">LLCP2018</td>
+<td align="right">11</td>
+<td align="right">17</td>
+<td align="left">_AGE80, MARITAL, EDUCA, EMPLOY1, _URBSTAT, _STATE,
+_SMOKER3, _BMI5CAT, LASTDEN4, CHECKUP1, RMVTETH4</td>
+<td align="left">DIABETE4, PREDIAB2, SEXVAR, _RACE1, INCOME3,
+PRIMINSR</td>
+</tr>
+<tr class="even">
+<td align="left">LLCP2019</td>
+<td align="right">11</td>
+<td align="right">17</td>
+<td align="left">DIABETE4, _AGE80, SEXVAR, MARITAL, EDUCA, EMPLOY1,
+_URBSTAT, _STATE, _SMOKER3, _BMI5CAT, CHECKUP1</td>
+<td align="left">PREDIAB2, _RACE1, INCOME3, PRIMINSR, LASTDEN4,
+RMVTETH4</td>
+</tr>
+<tr class="odd">
+<td align="left">LLCP2020</td>
+<td align="right">13</td>
+<td align="right">17</td>
+<td align="left">DIABETE4, _AGE80, SEXVAR, MARITAL, EDUCA, EMPLOY1,
+_URBSTAT, _STATE, _SMOKER3, _BMI5CAT, LASTDEN4, CHECKUP1, RMVTETH4</td>
+<td align="left">PREDIAB2, _RACE1, INCOME3, PRIMINSR</td>
+</tr>
+<tr class="even">
+<td align="left">LLCP2021</td>
+<td align="right">13</td>
+<td align="right">17</td>
+<td align="left">DIABETE4, _AGE80, SEXVAR, MARITAL, EDUCA, EMPLOY1,
+INCOME3, PRIMINSR, _URBSTAT, _STATE, _SMOKER3, _BMI5CAT, CHECKUP1</td>
+<td align="left">PREDIAB2, _RACE1, LASTDEN4, RMVTETH4</td>
+</tr>
+<tr class="odd">
+<td align="left">LLCP2022</td>
+<td align="right">17</td>
+<td align="right">17</td>
+<td align="left">DIABETE4, PREDIAB2, _AGE80, SEXVAR, _RACE1, MARITAL,
+EDUCA, EMPLOY1, INCOME3, PRIMINSR, _URBSTAT, _STATE, _SMOKER3, _BMI5CAT,
+LASTDEN4, CHECKUP1, RMVTETH4</td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">LLCP2023</td>
+<td align="right">13</td>
+<td align="right">17</td>
+<td align="left">DIABETE4, PREDIAB2, _AGE80, SEXVAR, MARITAL, EDUCA,
+EMPLOY1, INCOME3, _URBSTAT, _STATE, _SMOKER3, _BMI5CAT, CHECKUP1</td>
+<td align="left">_RACE1, PRIMINSR, LASTDEN4, RMVTETH4</td>
+</tr>
+<tr class="odd">
+<td align="left">LLCP2024</td>
+<td align="right">15</td>
+<td align="right">17</td>
+<td align="left">DIABETE4, PREDIAB2, _AGE80, SEXVAR, MARITAL, EDUCA,
+EMPLOY1, INCOME3, _URBSTAT, _STATE, _SMOKER3, _BMI5CAT, LASTDEN4,
+CHECKUP1, RMVTETH4</td>
+<td align="left">_RACE1, PRIMINSR</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code>presence_tbl &lt;- map_dfc(llcp_list, ~ target_vars %in% names(.x)) %&gt;%
+  mutate(Variable = target_vars, .before = 1) %&gt;%
+  mutate(across(-Variable, ~ ifelse(.x, &quot;Yes&quot;, &quot;No&quot;)))
+
+kable(presence_tbl)</code></pre>
+<table style="width:100%;">
+<colgroup>
+<col width="10%" />
+<col width="10%" />
+<col width="10%" />
+<col width="10%" />
+<col width="10%" />
+<col width="10%" />
+<col width="10%" />
+<col width="10%" />
+<col width="10%" />
+<col width="10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Variable</th>
+<th align="left">LLCP2016</th>
+<th align="left">LLCP2017</th>
+<th align="left">LLCP2018</th>
+<th align="left">LLCP2019</th>
+<th align="left">LLCP2020</th>
+<th align="left">LLCP2021</th>
+<th align="left">LLCP2022</th>
+<th align="left">LLCP2023</th>
+<th align="left">LLCP2024</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">DIABETE4</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">PREDIAB2</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">_AGE80</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">SEXVAR</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">_RACE1</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">Yes</td>
+<td align="left">No</td>
+<td align="left">No</td>
+</tr>
+<tr class="even">
+<td align="left">MARITAL</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">EDUCA</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">EMPLOY1</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">INCOME3</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">PRIMINSR</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">No</td>
+<td align="left">No</td>
+</tr>
+<tr class="odd">
+<td align="left">_URBSTAT</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">_STATE</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">_SMOKER3</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">_BMI5CAT</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">LASTDEN4</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">Yes</td>
+<td align="left">No</td>
+<td align="left">Yes</td>
+<td align="left">No</td>
+<td align="left">Yes</td>
+<td align="left">No</td>
+<td align="left">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">CHECKUP1</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+<td align="left">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">RMVTETH4</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">Yes</td>
+<td align="left">No</td>
+<td align="left">Yes</td>
+<td align="left">No</td>
+<td align="left">Yes</td>
+<td align="left">No</td>
+<td align="left">Yes</td>
+</tr>
+</tbody>
+</table>
 <br>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
@@ -745,16 +1139,16 @@ attached base packages:
 [8] base     
 
 other attached packages:
- [1] VennDiagram_1.8.2   futile.logger_1.4.9 condsurv_1.0.0     
- [4] devtools_2.5.2      usethis_3.2.2       tidycmprsk_1.1.2   
- [7] gtsummary_2.6.1     ggsurvfit_1.2.1     irr_0.85           
-[10] lpSolve_5.6.23      readxl_1.5.0.1      cowplot_1.2.0      
-[13] matrixStats_1.5.0   gridExtra_2.3.1     DT_0.34.0          
-[16] rstatix_1.1.0       ggpubr_1.0.0        kableExtra_1.4.1   
-[19] lubridate_1.9.5     forcats_1.0.1       stringr_1.6.0      
-[22] dplyr_1.2.1         purrr_1.2.2         readr_2.2.0        
-[25] tidyr_1.3.2         tibble_3.3.1        ggplot2_4.0.3      
-[28] tidyverse_2.0.0     rprojroot_2.1.1    
+ [1] knitr_1.52          VennDiagram_1.8.2   futile.logger_1.4.9
+ [4] condsurv_1.0.0      devtools_2.5.2      usethis_3.2.2      
+ [7] tidycmprsk_1.1.2    gtsummary_2.6.1     ggsurvfit_1.2.1    
+[10] irr_0.85            lpSolve_5.6.23      readxl_1.5.0.1     
+[13] cowplot_1.2.0       matrixStats_1.5.0   gridExtra_2.3.1    
+[16] DT_0.34.0           rstatix_1.1.0       ggpubr_1.0.0       
+[19] kableExtra_1.4.1    lubridate_1.9.5     forcats_1.0.1      
+[22] stringr_1.6.0       dplyr_1.2.1         purrr_1.2.2        
+[25] readr_2.2.0         tidyr_1.3.2         tibble_3.3.1       
+[28] ggplot2_4.0.3       tidyverse_2.0.0     rprojroot_2.1.1    
 
 loaded via a namespace (and not attached):
  [1] tidyselect_1.2.1     viridisLite_0.4.3    farver_2.1.2        
@@ -763,24 +1157,25 @@ loaded via a namespace (and not attached):
 [10] ellipsis_0.3.3       survival_3.8-6       magrittr_2.0.5      
 [13] compiler_4.6.1       rlang_1.3.0          sass_0.4.10         
 [16] tools_4.6.1          yaml_2.3.12          lambda.r_1.2.4      
-[19] knitr_1.52           ggsignif_0.6.4       htmlwidgets_1.6.4   
-[22] pkgbuild_1.4.8       xml2_1.6.0           RColorBrewer_1.1-3  
-[25] pkgload_1.5.3        abind_1.4-8          workflowr_1.7.2     
-[28] withr_3.0.3          git2r_0.36.2         scales_1.4.0        
-[31] cli_3.6.6            rmarkdown_2.32       generics_0.1.4      
-[34] otel_0.2.0           rstudioapi_0.19.0    tzdb_0.5.0          
-[37] sessioninfo_1.2.4    cachem_1.1.0         splines_4.6.1       
-[40] formatR_1.14         cellranger_1.1.0     vctrs_0.7.3         
-[43] Matrix_1.7-5         jsonlite_2.0.0       carData_3.0-6       
-[46] car_3.1-5            hms_1.1.4            Formula_1.2-6       
-[49] systemfonts_1.3.2    jquerylib_0.1.4      glue_1.8.1          
-[52] stringi_1.8.9        gtable_0.3.6         later_1.4.8         
-[55] pillar_1.11.1        htmltools_0.5.9      R6_2.6.1            
-[58] textshaping_1.0.5    evaluate_1.0.5       lattice_0.22-9      
-[61] futile.options_1.0.1 backports_1.5.1      memoise_2.0.1       
-[64] broom_1.0.13         httpuv_1.6.17        bslib_0.12.0        
-[67] Rcpp_1.1.2           svglite_2.2.2        whisker_0.4.1       
-[70] xfun_0.61            fs_2.1.0             pkgconfig_2.0.3     </code></pre>
+[19] ggsignif_0.6.4       htmlwidgets_1.6.4    pkgbuild_1.4.8      
+[22] xml2_1.6.0           RColorBrewer_1.1-3   pkgload_1.5.3       
+[25] abind_1.4-8          workflowr_1.7.2      withr_3.0.3         
+[28] git2r_0.36.2         scales_1.4.0         cli_3.6.6           
+[31] rmarkdown_2.32       generics_0.1.4       otel_0.2.0          
+[34] rstudioapi_0.19.0    tzdb_0.5.0           sessioninfo_1.2.4   
+[37] cachem_1.1.0         splines_4.6.1        formatR_1.14        
+[40] cellranger_1.1.0     vctrs_0.7.3          Matrix_1.7-5        
+[43] jsonlite_2.0.0       carData_3.0-6        car_3.1-5           
+[46] hms_1.1.4            Formula_1.2-6        systemfonts_1.3.2   
+[49] jquerylib_0.1.4      glue_1.8.1           stringi_1.8.9       
+[52] gtable_0.3.6         later_1.4.8          pillar_1.11.1       
+[55] htmltools_0.5.9      R6_2.6.1             textshaping_1.0.5   
+[58] evaluate_1.0.5       lattice_0.22-9       futile.options_1.0.1
+[61] backports_1.5.1      memoise_2.0.1        broom_1.0.13        
+[64] httpuv_1.6.17        bslib_0.12.0         Rcpp_1.1.2          
+[67] svglite_2.2.2        whisker_0.4.1        xfun_0.61           
+[70] fs_2.1.0             pkgconfig_2.0.3     </code></pre>
+</div>
 </div>
 </div>
 </div>

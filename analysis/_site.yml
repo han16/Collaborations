@@ -10,9 +10,9 @@ navbar:
   - text: 
     href:
   right:
-  - icon: fa-github
-    text: Source code
-    href: https://github.com/han16/Collaborations
+  - icon:
+    text: 
+    href: 
 output:
   workflowr::wflow_html:
     toc: yes
