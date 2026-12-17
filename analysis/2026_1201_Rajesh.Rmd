@@ -136,3 +136,32 @@ presence_tbl <- map_dfc(llcp_list, ~ target_vars %in% names(.x)) %>%
 
 kable(presence_tbl)
 ```
+
+
+
+
+## 
+
+```{r, message=F, warning=F, eval=F}
+harmonized_llcp <- imap_dfr(llcp_list, function(df, ds_name) {
+  df %>%
+    mutate(
+      survey_year = ds_name,
+      DIABETE4_h  = coalesce(as.character(!!!syms(intersect(c("DIABETE4", "DIABETE3"), names(.)))), NA_character_),
+      PREDIAB2_h  = coalesce(as.character(!!!syms(intersect(c("PREDIAB2", "PREDIAB1"), names(.)))), NA_character_),
+      INCOME3_h   = coalesce(as.character(!!!syms(intersect(c("INCOME3", "INCOME2"), names(.)))), NA_character_),
+      PRIMINSR_h  = coalesce(as.character(!!!syms(intersect(c("PRIMINSR", "PRIMINS2"), names(.)))), NA_character_),
+      LASTDEN4_h  = coalesce(as.character(!!!syms(intersect(c("LASTDEN4", "LASTDEN3"), names(.)))), NA_character_),
+      RMVTETH4_h  = coalesce(as.character(!!!syms(intersect(c("RMVTETH4", "RMVTETH3"), names(.)))), NA_character_)
+    ) %>%
+    select(
+      survey_year,
+      any_of(c(
+        "DIABETE4_h", "PREDIAB2_h", "_AGE80", "SEXVAR", "_RACE1",
+        "MARITAL", "EDUCA", "EMPLOY1", "INCOME3_h", "PRIMINSR_h",
+        "_URBSTAT", "_STATE", "_SMOKER3", "_BMI5CAT",
+        "LASTDEN4_h", "CHECKUP1", "RMVTETH4_h"
+      ))
+    )
+})
+```

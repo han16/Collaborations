@@ -528,15 +528,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstree6f88d0a33e1834d77e6c378ad3f0234348576870targetblank6f88d0aa">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstreeceb90ae4171b1c6a94ee7cec8a8b6a3fc797b770targetblankceb90aea">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/han16/Collaborations/tree/6f88d0a33e1834d77e6c378ad3f0234348576870" target="_blank">6f88d0a</a>
+<a href="https://github.com/han16/Collaborations/tree/ceb90ae4171b1c6a94ee7cec8a8b6a3fc797b770" target="_blank">ceb90ae</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstree6f88d0a33e1834d77e6c378ad3f0234348576870targetblank6f88d0aa"
+id="strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstreeceb90ae4171b1c6a94ee7cec8a8b6a3fc797b770targetblankceb90aea"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -546,7 +546,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/han16/Collaborations/tree/6f88d0a33e1834d77e6c378ad3f0234348576870" target="_blank">6f88d0a</a>.
+<a href="https://github.com/han16/Collaborations/tree/ceb90ae4171b1c6a94ee7cec8a8b6a3fc797b770" target="_blank">ceb90ae</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -565,7 +565,6 @@ Ignored files:
 
 Unstaged changes:
     Modified:   analysis/2026_1201_Rajesh.Rmd
-    Modified:   analysis/_site.yml
 
 </code></pre>
 <p>
@@ -610,6 +609,40 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/han16/Collaborations/blob/ceb90ae4171b1c6a94ee7cec8a8b6a3fc797b770/analysis/2026_1201_Rajesh.Rmd" target="_blank">ceb90ae</a>
+</td>
+<td>
+han16
+</td>
+<td>
+2026-12-17
+</td>
+<td>
+12/17/2026
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/han16/Collaborations/ceb90ae4171b1c6a94ee7cec8a8b6a3fc797b770/docs/2026_1201_Rajesh.html" target="_blank">ceb90ae</a>
+</td>
+<td>
+han16
+</td>
+<td>
+2026-12-17
+</td>
+<td>
+12/17/2026
+</td>
+</tr>
 <tr>
 <td>
 Rmd
@@ -1108,6 +1141,30 @@ kable(presence_tbl)</code></pre>
 </tr>
 </tbody>
 </table>
+</div>
+<div id="section" class="section level2">
+<h2></h2>
+<pre class="r"><code>harmonized_llcp &lt;- imap_dfr(llcp_list, function(df, ds_name) {
+  df %&gt;%
+    mutate(
+      survey_year = ds_name,
+      DIABETE4_h  = coalesce(as.character(!!!syms(intersect(c(&quot;DIABETE4&quot;, &quot;DIABETE3&quot;), names(.)))), NA_character_),
+      PREDIAB2_h  = coalesce(as.character(!!!syms(intersect(c(&quot;PREDIAB2&quot;, &quot;PREDIAB1&quot;), names(.)))), NA_character_),
+      INCOME3_h   = coalesce(as.character(!!!syms(intersect(c(&quot;INCOME3&quot;, &quot;INCOME2&quot;), names(.)))), NA_character_),
+      PRIMINSR_h  = coalesce(as.character(!!!syms(intersect(c(&quot;PRIMINSR&quot;, &quot;PRIMINS2&quot;), names(.)))), NA_character_),
+      LASTDEN4_h  = coalesce(as.character(!!!syms(intersect(c(&quot;LASTDEN4&quot;, &quot;LASTDEN3&quot;), names(.)))), NA_character_),
+      RMVTETH4_h  = coalesce(as.character(!!!syms(intersect(c(&quot;RMVTETH4&quot;, &quot;RMVTETH3&quot;), names(.)))), NA_character_)
+    ) %&gt;%
+    select(
+      survey_year,
+      any_of(c(
+        &quot;DIABETE4_h&quot;, &quot;PREDIAB2_h&quot;, &quot;_AGE80&quot;, &quot;SEXVAR&quot;, &quot;_RACE1&quot;,
+        &quot;MARITAL&quot;, &quot;EDUCA&quot;, &quot;EMPLOY1&quot;, &quot;INCOME3_h&quot;, &quot;PRIMINSR_h&quot;,
+        &quot;_URBSTAT&quot;, &quot;_STATE&quot;, &quot;_SMOKER3&quot;, &quot;_BMI5CAT&quot;,
+        &quot;LASTDEN4_h&quot;, &quot;CHECKUP1&quot;, &quot;RMVTETH4_h&quot;
+      ))
+    )
+})</code></pre>
 <br>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">

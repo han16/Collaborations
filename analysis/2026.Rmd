@@ -100,14 +100,17 @@ knitr::kable(
 
 20. [Dec-Rajesh](2026_1201_Rajesh.html); faculty research project 
 
-21. [Dec-Kate](2026_1202_Kate.html); faculty research project 
+21. [Dec-Kate](2026_1202_Kate.html); <span style="background-color: #2e7d32; color: white; font-weight: bold; padding: 1px 4px; border-radius: 3px;" > faculty research project </span>  
 
-22. [Dec-Vrisiis](https://han16.github.io/research_project/2026_12_sample_size.html): faculty research project;  
+22. [Dec-Vrisiis](https://han16.github.io/research_project/2026_12_sample_size.html): <span style="background-color: #2e7d32; color: white; font-weight: bold; padding: 1px 4px; border-radius: 3px;" > faculty research project</span>;  
 
-23. [Dec-Reilly](2026_1203_Reilly.html); resident thesis 
+23. [Dec-Reilly](2026_1203_Reilly.html); <span style="background-color: crimson; color: white; padding: 1px 4px; border-radius: 3px;"> resident thesis </span>
+
+24. [Dec-LeeZa](2026_1204_LeeZa.html): <span style="background-color: #2e7d32; color: white; font-weight: bold; padding: 1px 4px; border-radius: 3px;" > faculty research project </span>  
 
 
-This text is <span style="color: #2e7d32; font-weight: bold;">green and bold</span>, and this is <span style="color: crimson;">crimson</span>.
+
+
 
 
 

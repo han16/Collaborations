@@ -37,8 +37,6 @@
 <script src="site_libs/navigation-1.1/codefolding.js"></script>
 <link href="site_libs/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
 <script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
-<link href="site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
-<link href="site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
 
 <link rel="icon" href="https://github.com/workflowr/workflowr-assets/raw/main/img/reproducible.png">
 <!-- Add a small amount of space between sections. -->
@@ -347,11 +345,7 @@ div.tocify {
       </ul>
       <ul class="nav navbar-nav navbar-right">
         <li>
-  <a href="https://github.com/han16/Collaborations">
-    <span class="fa fa-github"></span>
-     
-    Source code
-  </a>
+  <a></a>
 </li>
       </ul>
     </div><!--/.nav-collapse -->
@@ -379,7 +373,7 @@ div.tocify {
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
 <span class="glyphicon glyphicon-list" aria-hidden="true"></span>
-workflowr <span class="glyphicon glyphicon-ok text-success"
+workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
 aria-hidden="true"></span>
 </button>
 </p>
@@ -390,8 +384,8 @@ aria-hidden="true"></span>
 </li>
 <li>
 <a data-toggle="tab" href="#checks"> Checks <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
-</a>
+class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> </a>
 </li>
 <li>
 <a data-toggle="tab" href="#versions">Past versions</a>
@@ -404,9 +398,9 @@ class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
 </p>
 <p>
 <strong>Checks:</strong> <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 7
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 6
 <span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> 0
+aria-hidden="true"></span> 1
 </p>
 <p>
 <strong>Knit directory:</strong> <code>Collaborations/</code> <span
@@ -429,18 +423,21 @@ versions</em> tab lists the development history.
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguptodate">
-<span class="glyphicon glyphicon-ok text-success"
-aria-hidden="true"></span> <strong>R Markdown file:</strong> up-to-date
-</a>
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
+changes </a>
 </p>
 </div>
-<div id="strongRMarkdownfilestronguptodate"
+<div id="strongRMarkdownfilestronguncommittedchanges"
 class="panel-collapse collapse">
 <div class="panel-body">
-<p>Great! Since the R Markdown file has been committed to the Git
-repository, you know the exact version of the code that produced these
-results.</p>
+<p>The R Markdown file has unstaged changes. To know which version of
+the R Markdown file created these results, you’ll want to first commit
+it to the Git repo. If you’re still working on the analysis, you can
+ignore this warning. When you’re finished, you can run
+<code>wflow_publish</code> to commit the R Markdown file and build the
+HTML.</p>
 </div>
 </div>
 </div>
@@ -531,15 +528,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstreed2813bd001b664682767e02a62a2aaddfbc159abtargetblankd2813bda">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstreeceb90ae4171b1c6a94ee7cec8a8b6a3fc797b770targetblankceb90aea">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/han16/Collaborations/tree/d2813bd001b664682767e02a62a2aaddfbc159ab" target="_blank">d2813bd</a>
+<a href="https://github.com/han16/Collaborations/tree/ceb90ae4171b1c6a94ee7cec8a8b6a3fc797b770" target="_blank">ceb90ae</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstreed2813bd001b664682767e02a62a2aaddfbc159abtargetblankd2813bda"
+id="strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstreeceb90ae4171b1c6a94ee7cec8a8b6a3fc797b770targetblankceb90aea"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -549,7 +546,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/han16/Collaborations/tree/d2813bd001b664682767e02a62a2aaddfbc159ab" target="_blank">d2813bd</a>.
+<a href="https://github.com/han16/Collaborations/tree/ceb90ae4171b1c6a94ee7cec8a8b6a3fc797b770" target="_blank">ceb90ae</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -565,6 +562,10 @@ were generated:
 <pre><code>
 Ignored files:
     Ignored:    analysis/.Rhistory
+
+Unstaged changes:
+    Modified:   analysis/2026.Rmd
+    Modified:   analysis/2026_1201_Rajesh.Rmd
 
 </code></pre>
 <p>
@@ -608,6 +609,23 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/han16/Collaborations/6f88d0a33e1834d77e6c378ad3f0234348576870/docs/2026.html" target="_blank">6f88d0a</a>
+</td>
+<td>
+han16
+</td>
+<td>
+2026-12-17
+</td>
+<td>
+12/17/2026
+</td>
+</tr>
 <tr>
 <td>
 Rmd
@@ -1455,17 +1473,21 @@ knitr::kable(
 thesis</p></li>
 <li><p><a href="2026_1201_Rajesh.html">Dec-Rajesh</a>; faculty research
 project</p></li>
-<li><p><a href="2026_1202_Kate.html">Dec-Kate</a>; faculty research
-project</p></li>
+<li><p><a href="2026_1202_Kate.html">Dec-Kate</a>; <span
+style="background-color: #2e7d32; color: white; font-weight: bold; padding: 1px 4px; border-radius: 3px;">
+faculty research project </span></p></li>
 <li><p><a
 href="https://han16.github.io/research_project/2026_12_sample_size.html">Dec-Vrisiis</a>:
-faculty research project;</p></li>
-<li><p><a href="2026_1203_Reilly.html">Dec-Reilly</a>; resident
-thesis</p></li>
+<span
+style="background-color: #2e7d32; color: white; font-weight: bold; padding: 1px 4px; border-radius: 3px;">
+faculty research project</span>;</p></li>
+<li><p><a href="2026_1203_Reilly.html">Dec-Reilly</a>; <span
+style="background-color: crimson; color: white; padding: 1px 4px; border-radius: 3px;">
+resident thesis </span></p></li>
+<li><p><a href="2026_1204_LeeZa.html">Dec-LeeZa</a>: <span
+style="background-color: #2e7d32; color: white; font-weight: bold; padding: 1px 4px; border-radius: 3px;">
+faculty research project </span></p></li>
 </ol>
-<p>This text is <span style="color: #2e7d32; font-weight: bold;">green
-and bold</span>, and this is <span
-style="color: crimson;">crimson</span>.</p>
 <br>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
