@@ -14,7 +14,7 @@
 
 <title>6/17 2026</title>
 
-<script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
@@ -37,10 +37,10 @@
 <script src="site_libs/navigation-1.1/codefolding.js"></script>
 <link href="site_libs/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
 <script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
-<link href="site_libs/htmltools-fill-0.5.8.1/fill.css" rel="stylesheet" />
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
 <script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
 <link href="site_libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet" />
-<script src="site_libs/datatables-binding-0.33/datatables.js"></script>
+<script src="site_libs/datatables-binding-0.34.0/datatables.js"></script>
 <link href="site_libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet" />
 <link href="site_libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet" />
 <script src="site_libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script>
@@ -52,10 +52,8 @@
 <script src="site_libs/dt-ext-buttons-1.13.6/js/buttons.html5.min.js"></script>
 <script src="site_libs/dt-ext-buttons-1.13.6/js/buttons.colVis.min.js"></script>
 <script src="site_libs/dt-ext-buttons-1.13.6/js/buttons.print.min.js"></script>
-<link href="site_libs/crosstalk-1.2.1/css/crosstalk.min.css" rel="stylesheet" />
-<script src="site_libs/crosstalk-1.2.1/js/crosstalk.min.js"></script>
-<link href="site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
-<link href="site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
+<link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
+<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
 
 <link rel="icon" href="https://github.com/workflowr/workflowr-assets/raw/main/img/reproducible.png">
 <!-- Add a small amount of space between sections. -->
@@ -348,27 +346,23 @@ div.tocify {
         <span class="icon-bar"></span>
         <span class="icon-bar"></span>
       </button>
-      <a class="navbar-brand" href="index.html">all projects</a>
+      <a class="navbar-brand" href="index.html"></a>
     </div>
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav">
         <li>
-  <a href="index.html">Home</a>
+  <a></a>
 </li>
 <li>
-  <a href="about.html">About</a>
+  <a></a>
 </li>
 <li>
-  <a href="license.html">License</a>
+  <a></a>
 </li>
       </ul>
       <ul class="nav navbar-nav navbar-right">
         <li>
-  <a href="https://github.com/han16/Collaborations">
-    <span class="fa fa-github"></span>
-     
-    Source code
-  </a>
+  <a></a>
 </li>
       </ul>
     </div><!--/.nav-collapse -->
@@ -396,7 +390,7 @@ div.tocify {
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
 <span class="glyphicon glyphicon-list" aria-hidden="true"></span>
-workflowr <span class="glyphicon glyphicon-ok text-success"
+workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
 aria-hidden="true"></span>
 </button>
 </p>
@@ -407,8 +401,8 @@ aria-hidden="true"></span>
 </li>
 <li>
 <a data-toggle="tab" href="#checks"> Checks <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
-</a>
+class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> </a>
 </li>
 <li>
 <a data-toggle="tab" href="#versions">Past versions</a>
@@ -417,13 +411,13 @@ class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
 <div class="tab-content">
 <div id="summary" class="tab-pane fade in active">
 <p>
-<strong>Last updated:</strong> 2026-09-28
+<strong>Last updated:</strong> 2026-12-18
 </p>
 <p>
 <strong>Checks:</strong> <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 7
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 6
 <span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> 0
+aria-hidden="true"></span> 1
 </p>
 <p>
 <strong>Knit directory:</strong> <code>Collaborations/</code> <span
@@ -435,7 +429,7 @@ title="This is the local directory in which the code in this file was executed."
 This reproducible <a href="https://rmarkdown.rstudio.com">R Markdown</a>
 analysis was created with <a
   href="https://github.com/workflowr/workflowr">workflowr</a> (version
-1.7.1). The <em>Checks</em> tab describes the reproducibility checks
+1.7.2). The <em>Checks</em> tab describes the reproducibility checks
 that were applied when the results were created. The <em>Past
 versions</em> tab lists the development history.
 </p>
@@ -446,18 +440,21 @@ versions</em> tab lists the development history.
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguptodate">
-<span class="glyphicon glyphicon-ok text-success"
-aria-hidden="true"></span> <strong>R Markdown file:</strong> up-to-date
-</a>
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
+changes </a>
 </p>
 </div>
-<div id="strongRMarkdownfilestronguptodate"
+<div id="strongRMarkdownfilestronguncommittedchanges"
 class="panel-collapse collapse">
 <div class="panel-body">
-<p>Great! Since the R Markdown file has been committed to the Git
-repository, you know the exact version of the code that produced these
-results.</p>
+<p>The R Markdown file has unstaged changes. To know which version of
+the R Markdown file created these results, you’ll want to first commit
+it to the Git repo. If you’re still working on the analysis, you can
+ignore this warning. When you’re finished, you can run
+<code>wflow_publish</code> to commit the R Markdown file and build the
+HTML.</p>
 </div>
 </div>
 </div>
@@ -548,15 +545,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstree7d94ecf334da14dfbde4f67e100a1ad0eab4d41etargetblank7d94ecfa">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstreef11ef5b045684643f7711a6125a501f2296c5905targetblankf11ef5ba">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/han16/Collaborations/tree/7d94ecf334da14dfbde4f67e100a1ad0eab4d41e" target="_blank">7d94ecf</a>
+<a href="https://github.com/han16/Collaborations/tree/f11ef5b045684643f7711a6125a501f2296c5905" target="_blank">f11ef5b</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstree7d94ecf334da14dfbde4f67e100a1ad0eab4d41etargetblank7d94ecfa"
+id="strongRepositoryversionstrongahrefhttpsgithubcomhan16Collaborationstreef11ef5b045684643f7711a6125a501f2296c5905targetblankf11ef5ba"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -566,7 +563,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/han16/Collaborations/tree/7d94ecf334da14dfbde4f67e100a1ad0eab4d41e" target="_blank">7d94ecf</a>.
+<a href="https://github.com/han16/Collaborations/tree/f11ef5b045684643f7711a6125a501f2296c5905" target="_blank">f11ef5b</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -581,9 +578,10 @@ were generated:
 </p>
 <pre><code>
 Ignored files:
-    Ignored:    .Rhistory
     Ignored:    analysis/.Rhistory
-    Ignored:    analysis/2022_Mar2_Marinho_cache/
+
+Unstaged changes:
+    Modified:   analysis/2026_0605_Cesar.Rmd
 
 </code></pre>
 <p>
@@ -598,7 +596,6 @@ have uncommitted changes.
 <hr>
 </div>
 <div id="versions" class="tab-pane fade">
-
 <p>
 These are the previous versions of the repository in which changes were
 made to the R Markdown (<code>analysis/2026_0605_Cesar.Rmd</code>) and
@@ -629,6 +626,57 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/han16/Collaborations/blob/1d4344abeefe585f2d3f5bb63ae3b3cb2bdc91ec/analysis/2026_0605_Cesar.Rmd" target="_blank">1d4344a</a>
+</td>
+<td>
+Han
+</td>
+<td>
+2026-11-09
+</td>
+<td>
+11/9/2026
+</td>
+</tr>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/han16/Collaborations/blob/86856e09bfd1dc51572f78f4efc4f021ab530378/analysis/2026_0605_Cesar.Rmd" target="_blank">86856e0</a>
+</td>
+<td>
+Han
+</td>
+<td>
+2026-10-26
+</td>
+<td>
+10/26/2026
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/han16/Collaborations/fd840abed6c597795f8483df7cf07e6e1b600f99/docs/2026_0605_Cesar.html" target="_blank">fd840ab</a>
+</td>
+<td>
+han
+</td>
+<td>
+2026-09-28
+</td>
+<td>
+9/28/2026
+</td>
+</tr>
 <tr>
 <td>
 Rmd
@@ -874,6 +922,14 @@ han
 </div>
 </div>
 </div>
+<pre class="r"><code>unique_patients &lt;- data %&gt;%
+  select(Patient, Birth, Sex, Ethnicity, Medicaid) %&gt;%
+  distinct(Patient, .keep_all = TRUE)
+
+cat(&quot;number of teeth:&quot;, nrow(data), &quot;\n&quot;)</code></pre>
+<pre><code>number of teeth: 346 </code></pre>
+<pre class="r"><code>cat(&quot;number of patients:&quot;, nrow(unique_patients))</code></pre>
+<pre><code>number of patients: 104</code></pre>
 <div id="descriptive-statistics" class="section level2">
 <h2>descriptive statistics</h2>
 <pre class="r"><code>summary(data$Age_At_Treatment)</code></pre>
@@ -913,47 +969,46 @@ text(
   font = 2,
   cex = 0.8
 )</code></pre>
-<p><img src="figure/2026_0605_Cesar.Rmd/unnamed-chunk-3-1.png" width="672" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-3-1">
-Past versions of unnamed-chunk-3-1.png
-</button>
-</p>
-<div id="fig-unnamed-chunk-3-1" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/han16/Collaborations/blob/0bd68990d4610d830a7f95a9638b0d5efc795384/docs/figure/2026_0605_Cesar.Rmd/unnamed-chunk-3-1.png" target="_blank">0bd6899</a>
-</td>
-<td>
-han
-</td>
-<td>
-2026-07-28
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<p><img src="figure/2026_0605_Cesar.Rmd/unnamed-chunk-4-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>library(ggplot2)
+library(dplyr)
+
+# 1. Calculate the 5-number summary values for Age_At_Treatment
+five_nums &lt;- fivenum(data$Age_At_Treatment)
+names(five_nums) &lt;- c(&quot;Min&quot;, &quot;Q1&quot;, &quot;Median&quot;, &quot;Q3&quot;, &quot;Max&quot;)
+
+# 2. Draw the boxplot and overlay the 5-number summary text
+ggplot(data, aes(y = Age_At_Treatment)) +
+  # Boxplot layer with a discrete x category
+  geom_boxplot(aes(x = &quot;Patients&quot;), fill = &quot;steelblue&quot;, alpha = 0.5, width = 0.4, outlier.color = &quot;red&quot;) +
+  # Add individual points with jitter
+  geom_jitter(aes(x = &quot;Patients&quot;), width = 0.08, alpha = 0.3, color = &quot;black&quot;) +
+  # Annotate each value of the 5-number summary to the right of the plot
+  annotate(&quot;text&quot;, x = 1.3, y = five_nums, 
+           label = paste0(names(five_nums), &quot; = &quot;, round(five_nums, 1)),
+           hjust = 0, fontface = &quot;bold&quot;, color = &quot;darkblue&quot;) +
+  labs(
+    title = &quot;Boxplot with Five-Number Summary&quot;,
+    subtitle = &quot;Age at Treatment&quot;,
+    y = &quot;Age (Years)&quot;,
+    x = &quot;&quot;
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = &quot;bold&quot;, size = 14),
+    plot.subtitle = element_text(hjust = 0.5, size = 11),
+    axis.text.x = element_blank() # Hide dummy x-axis label
+  ) +
+  # Use scale_x_discrete with expansion to give room on the right for text labels
+  scale_x_discrete(limits = c(&quot;Patients&quot;), expand = expansion(mult = c(0.2, 0.6)))</code></pre>
+<p><img src="figure/2026_0605_Cesar.Rmd/unnamed-chunk-5-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
 <pre class="r"><code>summary(as.numeric(data$Days_From_SDF_To_Failure_Treatment), na.rm=T)</code></pre>
-<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA&#39;s 
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs 
    22.0   114.0   227.0   390.5   406.0  1547.0     277 </code></pre>
+<pre class="r"><code>mean(as.numeric(data$Days_From_SDF_To_Failure_Treatment), na.rm = T)</code></pre>
+<pre><code>[1] 390.5217</code></pre>
+<pre class="r"><code>sd(as.numeric(data$Days_From_SDF_To_Failure_Treatment), na.rm = T)</code></pre>
+<pre><code>[1] 414.7281</code></pre>
 <pre class="r"><code>library(tidyverse)
 library(janitor)
 
@@ -1365,13 +1420,13 @@ ggsurvplot(
   palette = &quot;Dark2&quot;,
   ggtheme = theme_bw() + theme(plot.title = element_text(hjust = 0.5, face = &quot;bold&quot;))
 )</code></pre>
-<p><img src="figure/2026_0605_Cesar.Rmd/unnamed-chunk-17-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p><img src="figure/2026_0605_Cesar.Rmd/unnamed-chunk-19-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
 <p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-17-1">
-Past versions of unnamed-chunk-17-1.png
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-19-1">
+Past versions of unnamed-chunk-19-1.png
 </button>
 </p>
-<div id="fig-unnamed-chunk-17-1" class="collapse">
+<div id="fig-unnamed-chunk-19-1" class="collapse">
 <div class="table-responsive">
 <table class="table table-condensed table-hover">
 <thead>
@@ -1390,7 +1445,7 @@ Date
 <tbody>
 <tr>
 <td>
-<a href="https://github.com/han16/Collaborations/blob/7d94ecf334da14dfbde4f67e100a1ad0eab4d41e/docs/figure/2026_0605_Cesar.Rmd/unnamed-chunk-17-1.png" target="_blank">7d94ecf</a>
+<a href="https://github.com/han16/Collaborations/blob/7d94ecf334da14dfbde4f67e100a1ad0eab4d41e/docs/figure/2026_0605_Cesar.Rmd/unnamed-chunk-19-1.png" target="_blank">7d94ecf</a>
 </td>
 <td>
 han
@@ -1516,44 +1571,7 @@ Wald test            = 47.15  on 5 df,   p=5e-09
 Score (logrank) test = 91.49  on 5 df,   p=&lt;2e-16</code></pre>
 <pre class="r"><code># This will now render perfectly in ggforest
 ggforest(cox_model_reduced, data = survival_data_clean)</code></pre>
-<p><img src="figure/2026_0605_Cesar.Rmd/unnamed-chunk-19-1.png" width="672" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-19-1">
-Past versions of unnamed-chunk-19-1.png
-</button>
-</p>
-<div id="fig-unnamed-chunk-19-1" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/han16/Collaborations/blob/7d94ecf334da14dfbde4f67e100a1ad0eab4d41e/docs/figure/2026_0605_Cesar.Rmd/unnamed-chunk-19-1.png" target="_blank">7d94ecf</a>
-</td>
-<td>
-han
-</td>
-<td>
-2026-09-28
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<p><img src="figure/2026_0605_Cesar.Rmd/unnamed-chunk-21-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
 </div>
 </div>
 <div id="sample-size-calculation" class="section level2">
@@ -1615,8 +1633,8 @@ datatable(extensions = &#39;Buttons&#39;,
                            buttons = c(&#39;copy&#39;, &#39;csv&#39;, &#39;excel&#39;, &#39;pdf&#39;, &#39;print&#39;),
                            lengthMenu = list(c(10,25,50,-1),
                                              c(10,25,50,&quot;All&quot;))))</code></pre>
-<div class="datatables html-widget html-fill-item" id="htmlwidget-0dc2a931752ae4f30d75" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-0dc2a931752ae4f30d75">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"caption":"<caption><\/caption>","data":[["1","2","3","4","5","6","7","8","9"],[0.1,0.2,0.3,0.4,0.5,0.6,0.7000000000000001,0.8,0.9],[405,228,174,152,146,152,174,228,405]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>Baseline_Prevalence<\/th>\n      <th>Total_Sample_Size_Needed<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"Blfrtip","buttons":["copy","csv","excel","pdf","print"],"lengthMenu":[[10,25,50,-1],["10","25","50","All"]],"columnDefs":[{"className":"dt-right","targets":[1,2]},{"orderable":false,"targets":0},{"name":" ","targets":0},{"name":"Baseline_Prevalence","targets":1},{"name":"Total_Sample_Size_Needed","targets":2}],"order":[],"autoWidth":false,"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-752ae4f30d7598595aff" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-752ae4f30d7598595aff">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"caption":"<caption><\/caption>","data":[["1","2","3","4","5","6","7","8","9"],[0.1,0.2,0.3,0.4,0.5,0.6,0.7000000000000001,0.8,0.9],[405,228,174,152,146,152,174,228,405]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>Baseline_Prevalence<\/th>\n      <th>Total_Sample_Size_Needed<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"Blfrtip","buttons":["copy","csv","excel","pdf","print"],"lengthMenu":[[10,25,50,-1],["10","25","50","All"]],"columnDefs":[{"className":"dt-right","targets":[1,2]},{"orderable":false,"targets":0},{"name":" ","targets":0},{"name":"Baseline_Prevalence","targets":1},{"name":"Total_Sample_Size_Needed","targets":2}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 <br>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
@@ -1626,12 +1644,12 @@ Session information
 </p>
 <div id="workflowr-sessioninfo" class="collapse">
 <pre class="r"><code>sessionInfo()</code></pre>
-<pre><code>R version 4.3.2 (2023-10-31 ucrt)
-Platform: x86_64-w64-mingw32/x64 (64-bit)
+<pre><code>R version 4.6.1 (2026-06-24 ucrt)
+Platform: x86_64-w64-mingw32/x64
 Running under: Windows 11 x64 (build 26200)
 
 Matrix products: default
-
+  LAPACK version 3.12.1
 
 locale:
 [1] LC_COLLATE=English_United States.utf8 
@@ -1648,51 +1666,53 @@ attached base packages:
 [8] base     
 
 other attached packages:
- [1] coxphf_1.13.4       survminer_0.5.0     survival_3.8-3     
- [4] gmodels_2.19.1      janitor_2.2.1       VennDiagram_1.7.3  
- [7] futile.logger_1.4.3 condsurv_1.0.0      devtools_2.4.5     
-[10] usethis_3.1.0       tidycmprsk_1.1.0    gtsummary_2.0.4    
-[13] ggsurvfit_1.1.0     irr_0.84.1          lpSolve_5.6.23     
-[16] readxl_1.4.3        cowplot_1.1.3       matrixStats_1.5.0  
-[19] gridExtra_2.3       DT_0.33             rstatix_0.7.2      
-[22] ggpubr_0.6.0        kableExtra_1.4.0    lubridate_1.9.4    
-[25] forcats_1.0.0       stringr_1.5.1       dplyr_1.1.4        
-[28] purrr_1.0.2         readr_2.1.4         tidyr_1.3.1        
-[31] tibble_3.2.1        ggplot2_4.0.3       tidyverse_2.0.0    
-[34] rprojroot_2.0.4    
+ [1] coxphf_1.13.4       survminer_0.5.2     survival_3.8-6     
+ [4] gmodels_2.19.1      janitor_2.2.1       VennDiagram_1.8.2  
+ [7] futile.logger_1.4.9 condsurv_1.0.0      devtools_2.5.2     
+[10] usethis_3.2.2       tidycmprsk_1.1.2    gtsummary_2.6.1    
+[13] ggsurvfit_1.2.1     irr_0.85            lpSolve_5.6.23     
+[16] readxl_1.5.0.1      cowplot_1.2.0       matrixStats_1.5.0  
+[19] gridExtra_2.3.1     DT_0.34.0           rstatix_1.1.0      
+[22] ggpubr_1.0.0        kableExtra_1.4.1    lubridate_1.9.5    
+[25] forcats_1.0.1       stringr_1.6.0       dplyr_1.2.1        
+[28] purrr_1.2.2         readr_2.2.0         tidyr_1.3.2        
+[31] tibble_3.3.1        ggplot2_4.0.3       tidyverse_2.0.0    
+[34] rprojroot_2.1.1    
 
 loaded via a namespace (and not attached):
- [1] formatR_1.14         remotes_2.5.0        rlang_1.1.2         
- [4] magrittr_2.0.3       git2r_0.35.0         snakecase_0.11.1    
- [7] compiler_4.3.2       gdata_3.0.1          systemfonts_1.2.1   
-[10] vctrs_0.6.5          profvis_0.4.0        pkgconfig_2.0.3     
-[13] fastmap_1.2.0        backports_1.5.0      ellipsis_0.3.2      
-[16] labeling_0.4.3       KMsurv_0.1-5         utf8_1.2.4          
-[19] promises_1.3.2       rmarkdown_2.29       markdown_1.13       
-[22] sessioninfo_1.2.2    tzdb_0.4.0           xfun_0.50.6         
-[25] cachem_1.1.0         jsonlite_1.8.9       later_1.4.1         
-[28] broom_1.0.7          R6_2.6.1             bslib_0.9.0         
-[31] stringi_1.8.3        RColorBrewer_1.1-3   car_3.1-3           
-[34] pkgload_1.4.0        jquerylib_0.1.4      cellranger_1.1.0    
-[37] Rcpp_1.0.11          knitr_1.49           zoo_1.8-14          
-[40] httpuv_1.6.15        Matrix_1.6-5         splines_4.3.2       
-[43] timechange_0.3.0     tidyselect_1.2.1     rstudioapi_0.17.1   
-[46] abind_1.4-8          yaml_2.3.8           ggtext_0.1.2        
-[49] miniUI_0.1.1.1       pkgbuild_1.4.6       lattice_0.21-9      
-[52] shiny_1.10.0         withr_3.0.2          S7_0.2.0            
-[55] evaluate_1.0.3       lambda.r_1.2.4       urlchecker_1.0.1    
-[58] xml2_1.3.6           survMisc_0.5.6       pillar_1.10.1       
-[61] carData_3.0-5        whisker_0.4.1        generics_0.1.3      
-[64] hms_1.1.3            commonmark_1.9.2     scales_1.4.0        
-[67] gtools_3.9.5         xtable_1.8-4         glue_1.8.0          
-[70] tools_4.3.2          data.table_1.16.4    ggsignif_0.6.4      
-[73] fs_1.6.5             crosstalk_1.2.1      Formula_1.2-5       
-[76] cli_3.6.2            km.ci_0.5-6          workflowr_1.7.1     
-[79] futile.options_1.0.1 viridisLite_0.4.2    svglite_2.1.3       
-[82] gtable_0.3.6         sass_0.4.9           digest_0.6.33       
-[85] htmlwidgets_1.6.4    farver_2.1.2         memoise_2.0.1       
-[88] htmltools_0.5.8.1    lifecycle_1.0.4      mime_0.12           
-[91] gridtext_0.1.5       MASS_7.3-60         </code></pre>
+ [1] formatR_1.14         rlang_1.3.0          magrittr_2.0.5      
+ [4] git2r_0.36.2         snakecase_0.11.1     otel_0.2.0          
+ [7] compiler_4.6.1       gdata_3.0.1          systemfonts_1.3.2   
+[10] vctrs_0.7.3          pkgconfig_2.0.3      fastmap_1.2.0       
+[13] backports_1.5.1      ellipsis_0.3.3       labeling_0.4.3      
+[16] utf8_1.2.6           promises_1.5.0       rmarkdown_2.32      
+[19] markdown_2.0         sessioninfo_1.2.4    tzdb_0.5.0          
+[22] xfun_0.61            cachem_1.1.0         litedown_0.11       
+[25] jsonlite_2.0.0       later_1.4.8          broom_1.0.13        
+[28] R6_2.6.1             bslib_0.12.0         stringi_1.8.9       
+[31] RColorBrewer_1.1-3   car_3.1-5            pkgload_1.5.3       
+[34] jquerylib_0.1.4      cellranger_1.1.0     Rcpp_1.1.2          
+[37] knitr_1.52           httpuv_1.6.17        Matrix_1.7-5        
+[40] splines_4.6.1        timechange_0.4.0     tidyselect_1.2.1    
+[43] rstudioapi_0.19.0    abind_1.4-8          yaml_2.3.12         
+[46] ggtext_0.2.0         pkgbuild_1.4.8       lattice_0.22-9      
+[49] withr_3.0.3          S7_0.2.2             evaluate_1.0.5      
+[52] lambda.r_1.2.4       xml2_1.6.0           pillar_1.11.1       
+[55] carData_3.0-6        whisker_0.4.1        stats4_4.6.1        
+[58] generics_0.1.4       hms_1.1.4            commonmark_2.0.0    
+[61] scales_1.4.0         gtools_3.9.5         glue_1.8.1          
+[64] tools_4.6.1          ggsignif_0.6.4       fs_2.1.0            
+[67] crosstalk_1.2.2      Formula_1.2-6        cli_3.6.6           
+[70] textshaping_1.0.5    workflowr_1.7.2      futile.options_1.0.1
+[73] viridisLite_0.4.3    svglite_2.2.2        gtable_0.3.6        
+[76] sass_0.4.10          digest_0.6.39        htmlwidgets_1.6.4   
+[79] farver_2.1.2         memoise_2.0.1        htmltools_0.5.9     
+[82] lifecycle_1.0.5      gridtext_0.1.6       MASS_7.3-65         </code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
 </div>
 </div>
 

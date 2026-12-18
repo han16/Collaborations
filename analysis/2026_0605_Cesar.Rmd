@@ -33,7 +33,21 @@ load(file.path(root, "..\\2026\\202606\\Cesar\\data_key.RData"))
 ```
 
 
+```{r, message=F, warning=F}
+
+unique_patients <- data %>%
+  select(Patient, Birth, Sex, Ethnicity, Medicaid) %>%
+  distinct(Patient, .keep_all = TRUE)
+
+cat("number of teeth:", nrow(data), "\n")
+cat("number of patients:", nrow(unique_patients))
+```
+
+
+
 ## descriptive statistics 
+
+
 
 ```{r, message=F, warning=F}
 summary(data$Age_At_Treatment)
