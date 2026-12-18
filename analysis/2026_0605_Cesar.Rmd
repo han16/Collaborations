@@ -139,14 +139,14 @@ sd(as.numeric(data$Days_From_SDF_To_Failure_Treatment), na.rm = T)
 library(tidyverse)
 library(janitor)
 
-data.frame(Sex = data$Sex) %>%
+data.frame(Sex = unique_patients$Sex) %>%
   mutate(Sex = factor(Sex, levels = c(1, 2, 0), labels = c("Male", "Female", "Unknown"))) %>%
   tabyl(Sex) %>%
   adorn_pct_formatting(digits = 2)
 ```
 
 ```{r, message=F, warning=F}
-data.frame(Ethnicity = data$Ethnicity) %>%
+data.frame(Ethnicity = unique_patients$Ethnicity) %>%
   mutate(Sex = factor(Ethnicity)) %>%
   tabyl(Ethnicity) %>%
   adorn_pct_formatting(digits = 2)
@@ -154,7 +154,7 @@ data.frame(Ethnicity = data$Ethnicity) %>%
 
 
 ```{r, message=F, warning=F}
-data.frame(Medicaid= data$Medicaid) %>%
+data.frame(Medicaid= unique_patients$Medicaid) %>%
   mutate(Medicaid = factor(Medicaid)) %>%
   tabyl(Medicaid) %>%
   adorn_pct_formatting(digits = 2)
@@ -211,10 +211,10 @@ get_cat_stats <- function(vec, var_name) {
 # 3. Combine into one Table 1 dataframe
 table_1 <- bind_rows(
   get_cont_stats(data$Age_At_Treatment, "Age_At_Treatment"),
-  get_cont_stats(data$Days_From_SDF_To_Failure_Treatment, "Days_From_SDF_To_Failure_Treatment"),
-  get_cat_stats(data$Sex, "Sex"),
-  get_cat_stats(data$Ethnicity, "Ethnicity"),
-  get_cat_stats(data$Medicaid, "Medicaid"),
+  get_cont_stats(unique_patients$Days_From_SDF_To_Failure_Treatment, "Days_From_SDF_To_Failure_Treatment"),
+  get_cat_stats(unique_patients$Sex, "Sex"),
+  get_cat_stats(unique_patients$Ethnicity, "Ethnicity"),
+  get_cat_stats(unique_patients$Medicaid, "Medicaid"),
   get_cat_stats(data$Had_SDF_Failure_Treatment, "Had_SDF_Failure_Treatment")
 )
 
@@ -246,7 +246,12 @@ CrossTable(
 )
 
 ```
+
+
+
 ### Gender vs outcome 
+
+
 
 ```{r, message=F, warning=F}
 
